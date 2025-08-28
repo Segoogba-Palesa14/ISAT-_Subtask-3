@@ -3,15 +3,16 @@
 using namespace std;
 
 int main() {
-    const int SIZE = 50;
-    const float PRICE = 5.25; // price per Magwinya
+    const int SIZE = 50;           // Maximum number of orders
+    const float PRICE = 5.25;      // Price per Magwinya
 
+    // Arrays to store order details
     string orderID[SIZE];
     string customerName[SIZE];
     int numberOrdered[SIZE];
     float totalCost[SIZE];
 
-    // Fill with 0
+    // Initialize all arrays with default values
     for (int i = 0; i < SIZE; i++) {
         orderID[i] = "0";
         customerName[i] = "";
@@ -19,7 +20,7 @@ int main() {
         totalCost[i] = 0.0;
     }
 
-    // Sample 10 orders
+    // Add 10 sample orders manually
     orderID[0] = "101"; customerName[0] = "Thabo";    numberOrdered[0] = 3; totalCost[0] = numberOrdered[0] * PRICE;
     orderID[1] = "102"; customerName[1] = "Lerato";   numberOrdered[1] = 5; totalCost[1] = numberOrdered[1] * PRICE;
     orderID[2] = "103"; customerName[2] = "Nomvula";  numberOrdered[2] = 2; totalCost[2] = numberOrdered[2] * PRICE;
@@ -31,10 +32,12 @@ int main() {
     orderID[8] = "109"; customerName[8] = "Kgosi";    numberOrdered[8] = 6; totalCost[8] = numberOrdered[8] * PRICE;
     orderID[9] = "110"; customerName[9] = "Refilwe";  numberOrdered[9] = 4; totalCost[9] = numberOrdered[9] * PRICE;
 
-    int choice;
-    int orderCount = 10; 
+    int choice;             // Menu choice
+    int orderCount = 10;    // Current number of orders
 
+    // Main menu loop
     do {
+        // Display menu options
         cout << "\n==== Magwinya Orders Menu ====\n";
         cout << "1. Add new order\n";
         cout << "2. Show all orders\n";
@@ -44,6 +47,7 @@ int main() {
         cout << "Pick a number: ";
         cin >> choice;
 
+        // Option 1: Add new order
         if (choice == 1) {
             if (orderCount >= SIZE) {
                 cout << "Sorry, cannot take more than 50 orders!\n";
@@ -51,23 +55,27 @@ int main() {
                 string name;
                 int qty;
 
+                // Get customer name and quantity
                 cout << "Enter customer name: ";
                 cin >> name;
                 cout << "Enter number of Magwinyas: ";
                 cin >> qty;
 
+                // Generate new order ID by incrementing last one
                 int lastID = stoi(orderID[orderCount - 1]);
                 orderID[orderCount] = to_string(lastID + 1);
 
+                // Store order details
                 customerName[orderCount] = name;
                 numberOrdered[orderCount] = qty;
                 totalCost[orderCount] = qty * PRICE;
 
-                orderCount++;
+                orderCount++; // Increase order count
 
                 cout << "Order added! Cost calculated as R" << qty * PRICE << endl;
             }
         } 
+        // Option 2: Show all orders
         else if (choice == 2) {
             cout << "\n--- All Orders ---\n";
             for (int i = 0; i < orderCount; i++) {
@@ -77,12 +85,15 @@ int main() {
                      << totalCost[i] << endl;
             }
         } 
+        // Option 3: Find order by ID
         else if (choice == 3) {
             string searchID;
             cout << "Enter Order ID: ";
             cin >> searchID;
 
             bool found = false;
+
+            // Search for matching order ID
             for (int i = 0; i < orderCount; i++) {
                 if (orderID[i] == searchID) {
                     cout << "Order Found: " << customerName[i] 
@@ -96,21 +107,27 @@ int main() {
                 cout << "Order not found!\n";
             }
         } 
+        // Option 4: Show total money made
         else if (choice == 4) {
             float total = 0;
+
+            // Sum up all total costs
             for (int i = 0; i < orderCount; i++) {
                 total += totalCost[i];
             }
             cout << "Total money made: R" << total << endl;
         } 
+        // Option 5: Exit program
         else if (choice == 5) {
             cout << "Goodbye!\n";
         } 
+        // Invalid choice
         else {
             cout << "Wrong choice, try again!\n";
         }
 
-    } while (choice != 5);
+    } while (choice != 5); // Repeat until user chooses to exit
 
     return 0;
 }
+
